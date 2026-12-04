@@ -2,7 +2,7 @@
 # The kit (bridges/kit) comes in as a named build context (docs/design.md §13); it lands at
 # /kit, where pyproject.toml's path source (../kit from /app) finds it. The frontend is built
 # in its own stage and served by the service from its package.
-FROM node:24-slim AS web
+FROM node:25-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
