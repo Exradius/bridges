@@ -31,6 +31,13 @@ _IMG_TAG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 _ATTR = re.compile(r"""\b(src|alt)\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.IGNORECASE)
 _HTML_URL = re.compile(r"""\b(?:src|href)\s*=\s*"([^"]+)\"""", re.IGNORECASE)
 _PLAIN_ALT = {"", "image", "img", "screenshot", "screen shot"}
+# Python's own table only, never the host's mime.types: the type an upload gets must not
+# depend on where the bridge runs (macOS knows .log, the slim image does not). Plus the text
+# files issues carry that the table lacks.
+_TYPES = mimetypes.MimeTypes()
+for _ext, _type in {".log": "text/plain", ".md": "text/markdown", ".yaml": "application/yaml",
+                    ".yml": "application/yaml"}.items():
+    _TYPES.add_type(_type, _ext)
 
 
 @dataclass(frozen=True)
@@ -106,7 +113,7 @@ def find(markdown: str, body_html: str | None, created: datetime | None, web_hos
             return named[url]
         download = signed.get(_key(url), url)
         name = _name(alt, url, download, image, used, counter)
-        content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
+        content_type = _TYPES.guess_type(name)[0] or "application/octet-stream"
         uploads.append(Upload(AttachmentInfo(id=download, name=name, content_type=content_type, size=0,
                                              created=created)))
         named[url] = f"[attachment: {name}]"
