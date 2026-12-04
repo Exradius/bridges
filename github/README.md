@@ -1,6 +1,6 @@
 # exradius-github
 
-Connects GitHub issues to one [Exradius](https://github.com/musabeytekin/exradius)
+Connects GitHub issues to one [Exradius](https://github.com/exradius/exradius)
 installation through a bot account. Assign an issue to the bot as you would to a colleague:
 Exradius picks the agent, the bot says which agent took it, the agent's questions come back
 as the bot's comments, a comment that mentions the bot answers them, and the result is

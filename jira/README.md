@@ -1,6 +1,6 @@
 # exradius-jira
 
-Connects one Jira Cloud site to one [Exradius](https://github.com/musabeytekin/exradius)
+Connects one Jira Cloud site to one [Exradius](https://github.com/exradius/exradius)
 installation, on [the bridge kit](../kit). Assign a Jira issue to the
 bot account: Exradius picks the agent, the bot says which one took it, asks the agent's
 questions in comments (mention the bot to answer), posts the result and assigns the issue

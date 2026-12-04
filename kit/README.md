@@ -1,7 +1,7 @@
 # exradius-bridge-kit
 
 A Python library for writing bridges between a work tracker (Jira, GitHub, ...) and an
-[Exradius](https://github.com/musabeytekin/exradius) installation. A bridge implements the
+[Exradius](https://github.com/exradius/exradius) installation. A bridge implements the
 `Tracker` interface and feeds the kit what its tracker's webhooks say; the kit owns the
 flow: the task, the start comment naming the agent Exradius picked, questions and answers,
 the result and the hand-back.
