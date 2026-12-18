@@ -2,7 +2,7 @@
 # The kit (bridges/kit) comes in as a named build context (docs/design.md §8); it
 # lands at /kit, where pyproject.toml's path source (../kit
 # from /app) finds it.
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
